@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Väsby Challenge – 10-årsjubileum (2017–2027)</title>
+  <meta name="description" content="Interaktiv 3D-jubileumshemsida för 10-årsjubileet av Väsby Challenge Discgolf (2017–2027)." />
+  <link rel="stylesheet" href="./styles.css" />
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- 3D-canvas -->
+  <div id="canvas-container" aria-label="Interaktiv 3D-bana för Väsby Challenge"></div>
+
+  <!-- 2D-etiketter för 3D-markörer -->
+  <div id="markers-overlay" aria-hidden="false"></div>
+
+  <!-- Laddningsskärm -->
+  <div id="loader-overlay" role="status" aria-live="polite">
+    <div class="loader-card">
+      <div class="spinner" aria-hidden="true"></div>
+      <h1 class="loader-title">Väsby Challenge</h1>
+      <p class="loader-subtitle">10-årsjubileum 2017–2027</p>
+      <div class="progress-track">
+        <div id="progress-bar" class="progress-bar"></div>
+      </div>
+      <p id="progress-text" class="progress-text">Laddar 3D-banan… 0%</p>
+    </div>
+  </div>
+
+  <!-- Övre HUD -->
+  <header class="hud-top">
+    <div class="brand-pill">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <div>
+        <strong>Väsby Challenge</strong>
+        <span class="brand-year">2017–2027 · 10 år</span>
+      </div>
+    </div>
+
+    <nav class="hud-actions" aria-label="Kamerakontroller och meny">
+      <button id="btn-drone" class="hud-btn" type="button" aria-pressed="false">
+        <span class="btn-icon" aria-hidden="true">✈</span>
+        <span class="btn-label">Drönartur</span>
+      </button>
+      <button id="btn-overview" class="hud-btn" type="button">
+        <span class="btn-icon" aria-hidden="true">⌂</span>
+        <span class="btn-label">Översikt</span>
+      </button>
+      <button id="btn-menu" class="hud-btn hud-btn-primary" type="button" aria-expanded="false" aria-controls="classic-menu">
+        <span class="btn-icon" aria-hidden="true">☰</span>
+        <span class="btn-label">Klassisk meny</span>
+      </button>
+      <button id="btn-debug" class="hud-btn hud-btn-subtle" type="button" aria-pressed="false" title="Visa klickade 3D-koordinater">
+        <span class="btn-label">XYZ</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Klassisk meny (fallback & snabbnavigering) -->
+  <aside id="classic-menu" class="glass-panel menu-drawer" aria-label="Menyval" hidden>
+    <div class="panel-header">
+      <h2>Väsby Challenge 10 år</h2>
+      <button id="btn-close-menu" class="icon-close" type="button" aria-label="Stäng meny">✕</button>
+    </div>
+    <p class="menu-hint">Välj en station för att flyga dit på banan.</p>
+    <ul id="menu-list" class="menu-list"></ul>
+  </aside>
+
+  <!-- Innehållspanel (Glassmorphism) -->
+  <section id="info-panel" class="glass-panel info-panel" aria-live="polite" hidden>
+    <div class="panel-header">
+      <div>
+        <span id="panel-badge" class="panel-badge">1 / 9</span>
+        <h2 id="panel-title">Titel</h2>
+      </div>
+      <button id="btn-close-panel" class="icon-close" type="button" aria-label="Stäng panel">✕</button>
+    </div>
+    <div id="panel-body" class="panel-body"></div>
+    <div class="panel-footer">
+      <button id="btn-prev-stop" class="nav-step-btn" type="button">← Föregående</button>
+      <button id="btn-next-stop" class="nav-step-btn" type="button">Nästa →</button>
+    </div>
+  </section>
+
+  <!-- Debug-panel för 3D-koordinater -->
+  <div id="debug-panel" class="debug-panel" hidden>
+    <div class="debug-title">Debug-läge (klicka på 3D-modellen)</div>
+    <code id="debug-coords">x: 0.00, y: 0.00, z: 0.00</code>
+    <button id="btn-copy-coords" class="debug-copy" type="button">Kopiera</button>
+  </div>
+
+  <!-- Video-modal (At the movies – zoomar upp vald film med ljud) -->
+  <div id="video-modal" class="video-modal" role="dialog" aria-modal="true" aria-label="Videospelare" hidden>
+    <div class="video-modal-card">
+      <div class="video-modal-header">
+        <strong id="video-modal-title">Film</strong>
+        <button id="btn-close-video" class="icon-close" type="button" aria-label="Stäng film">✕</button>
+      </div>
+      <div class="video-frame-wrap">
+        <iframe
+          id="video-modal-iframe"
+          src=""
+          title="Väsby Challenge film"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- Nedre tipsrad -->
+  <div class="hud-bottom-hint">
+    Dra för att rotera · Scrolla / nyp för att zooma · Klicka på en markör för info
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
