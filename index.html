@@ -38,12 +38,13 @@
 
   <!-- Övre HUD -->
   <header class="hud-top">
-    <div class="brand-pill">
+    <div class="brand-pill brand-jubilee">
       <span class="brand-dot" aria-hidden="true"></span>
       <div>
         <strong>Väsby Challenge</strong>
-        <span class="brand-year">2017–2027 · 10 år</span>
+        <span class="brand-year">2017–2027 · 10-årsjubileum</span>
       </div>
+      <span id="countdown-pill" class="jubilee-badge" title="Nedräkning till 5 sep 2027 kl. 13:00">10 ÅR</span>
     </div>
 
     <nav class="hud-actions" aria-label="Kamerakontroller och meny">
@@ -59,8 +60,9 @@
         <span class="btn-icon" aria-hidden="true">☰</span>
         <span class="btn-label">Klassisk meny</span>
       </button>
-      <button id="btn-debug" class="hud-btn hud-btn-subtle" type="button" aria-pressed="false" title="Visa klickade 3D-koordinater">
-        <span class="btn-label">XYZ</span>
+      <button id="btn-sound" class="hud-btn" type="button" aria-pressed="true" title="Kedjeljud vid klick på korg">
+        <span class="btn-icon" aria-hidden="true">🔊</span>
+        <span class="btn-label">Ljud</span>
       </button>
     </nav>
   </header>
@@ -114,6 +116,26 @@
           allowfullscreen
         ></iframe>
       </div>
+    </div>
+  </div>
+
+  <!-- 3D-bildkarusell modal (Galleri & minnen) -->
+  <div id="gallery-modal" class="gallery-modal" role="dialog" aria-modal="true" aria-label="3D-bildkarusell" hidden>
+    <div class="gallery-modal-top">
+      <div>
+        <strong>Galleri & minnen · 2019–2026</strong>
+        <span class="gallery-modal-hint">Dra med musen / fingret för att snurra karusellen</span>
+      </div>
+      <button id="btn-close-gallery" class="icon-close gallery-close" type="button" aria-label="Stäng karusell">✕</button>
+    </div>
+    <div id="carousel-stage" class="carousel-stage">
+      <div id="carousel-ring" class="carousel-ring"></div>
+    </div>
+    <div class="gallery-modal-controls">
+      <button id="btn-carousel-prev" class="carousel-nav-btn" type="button">← Föregående bild</button>
+      <span id="carousel-counter" class="carousel-counter">1 / 22</span>
+      <button id="btn-carousel-next" class="carousel-nav-btn" type="button">Nästa bild →</button>
+      <button id="btn-carousel-next-hole" class="carousel-nav-btn" type="button" style="background:rgba(11,110,79,0.85);border-color:transparent;">Nästa hål →</button>
     </div>
   </div>
 
