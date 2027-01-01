@@ -51,7 +51,7 @@ const FALLBACK_DATA = {
     { Kategori: 'Största startfält', Notering: '8 spelare', Innehavare: '2025 & 2026' },
   ],
   registration: [
-    { Moment: 'Jubileumsdatum', Info: 'Prel. 5 september 2027 (27-09-05)' },
+    { Moment: 'Jubileumsdatum', Info: '11 september 2027 (27-09-11)' },
     { Moment: 'Starttid', Info: '13:00' },
     { Moment: 'Arena', Info: 'Upplands Väsby DiscGolfPark (Sanda)' },
     { Moment: 'Format', Info: '2 × 9 hål = 18 hål (Par 54, 1 218 m)' },
@@ -118,11 +118,11 @@ const MARKERS = [
         <div class="timeline-item"><strong>2022:</strong> Jim slår rekord (59) &amp; Lasse går 27 (par) på sista 9.</div>
         <div class="timeline-item"><strong>2025:</strong> Tommi sätter banrekord <strong>57 (+3)</strong>!</div>
         <div class="timeline-item"><strong>2026:</strong> Historiskt 3-vägssärspel – Mikael vinner!</div>
-        <div class="timeline-item"><strong>2027:</strong> 10-årsjubileum (prel. 5 sep kl. 13:00).</div>
+        <div class="timeline-item"><strong>2027:</strong> 10-årsjubileum – 11 sep kl. 13:00.</div>
       </div>
       <table class="data-table">
         <tbody>
-          <tr><th>Jubileumsdatum</th><td>Prel. 5 september 2027 (27-09-05)</td></tr>
+          <tr><th>Jubileumsdatum</th><td>11 september 2027</td></tr>
           <tr><th>Starttid &amp; arena</th><td>13:00 · Sanda DiscGolfPark</td></tr>
           <tr><th>Format</th><td>2 × 9 hål (Par 54, 1 218 m)</td></tr>
         </tbody>
@@ -846,47 +846,9 @@ const btnClosePanel = document.getElementById('btn-close-panel');
 const btnPrevStop = document.getElementById('btn-prev-stop');
 const btnNextStop = document.getElementById('btn-next-stop');
 
-const btnSound = document.getElementById('btn-sound');
 const debugPanel = document.getElementById('debug-panel');
 const debugCoords = document.getElementById('debug-coords');
 const btnCopyCoords = document.getElementById('btn-copy-coords');
-
-let soundEnabled = true;
-let audioCtx = null;
-
-function playChainSound() {
-  if (!soundEnabled) return;
-  try {
-    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    if (audioCtx.state === 'suspended') audioCtx.resume();
-    const now = audioCtx.currentTime;
-    // Syntetiserat metalliskt discgolf-kedjeljud ("CHINK-RATTLE!")
-    [0, 0.035, 0.075, 0.115, 0.16, 0.21].forEach((offset, i) => {
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = i % 2 === 0 ? 'triangle' : 'square';
-      osc.frequency.setValueAtTime(2400 + i * 360 + Math.random() * 350, now + offset);
-      osc.frequency.exponentialRampToValueAtTime(1000 + i * 140, now + offset + 0.16);
-      gain.gain.setValueAtTime(0.32, now + offset);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.18);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start(now + offset);
-      osc.stop(now + offset + 0.19);
-    });
-  } catch {
-    // Tyst fallback om ljud blockeras av webbläsaren
-  }
-}
-
-if (btnSound) {
-  btnSound.addEventListener('click', () => {
-    soundEnabled = !soundEnabled;
-    btnSound.setAttribute('aria-pressed', String(soundEnabled));
-    btnSound.querySelector('.btn-icon').textContent = soundEnabled ? '🔊' : '🔇';
-    if (soundEnabled) playChainSound();
-  });
-}
 
 function startDrone() {
   if (!droneCurve) return;
@@ -918,7 +880,6 @@ function setActiveHighlights(index) {
 }
 
 async function selectStop(index) {
-  playChainSound();
   const safeIndex = (index + MARKERS.length) % MARKERS.length;
   activeStopIndex = safeIndex;
   const stop = MARKERS[safeIndex];
@@ -1107,11 +1068,11 @@ galleryModal.addEventListener('click', (e) => {
   if (e.target === galleryModal) closeGalleryModal();
 });
 
-/* Nedräkning i header-pill till 5 sep 2027 kl. 13:00 */
+/* Nedräkning i header-pill till 11 sep 2027 kl. 13:00 */
 const countdownPill = document.getElementById('countdown-pill');
 function updateCountdown() {
   if (!countdownPill) return;
-  const target = new Date('2027-09-05T13:00:00+02:00').getTime();
+  const target = new Date('2027-09-11T13:00:00+02:00').getTime();
   const diff = target - Date.now();
   if (diff <= 0) {
     countdownPill.textContent = '10 ÅR!';
